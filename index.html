@@ -11,9 +11,9 @@
 <meta property="og:description" content="מצגת לוועד עם סרטון הדגמה, מהגשת בקשה ועד מסירת הסיוע.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://proudjew12.github.io/811-presentation/">
-<meta property="og:image" content="https://proudjew12.github.io/811-presentation/slides/01.png">
+<meta property="og:image" content="https://proudjew12.github.io/811-presentation/slides/01.png?v=be3c5b0dc2">
 <link rel="icon" href="data:,">
-<link rel="preload" as="image" href="slides/01.png">
+<link rel="preload" as="image" href="slides/01.png?v=be3c5b0dc2">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#091f1b;font-family:Arial,sans-serif;color:#fff}
@@ -31,22 +31,73 @@ button:focus-visible,video:focus-visible{outline:3px solid #db9b37;border-radius
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal}
 #full{position:fixed;top:6px;left:6px;width:34px;height:34px;color:#fff;background:#0b332de8;border-radius:8px;opacity:0;transition:opacity .15s;display:grid;place-items:center;z-index:5}
 #full:hover,#full:focus-visible{opacity:1}
-@media(max-width:850px){#buttons button[data-nav]{min-height:17px;transform:translateY(-1px)}}
+#bar,#choices{position:absolute;inset:0;pointer-events:none}
+.mobile{display:none}
+button[data-nav="contents"]{border-radius:8px}
+button[data-nav="contents"]:hover{background:#11634c1a;box-shadow:inset 0 0 0 2px #55a489}
+#choices button:hover{border-radius:6px;background:#a0ebce1f;box-shadow:inset 0 -2px #abdaca}
+@media(max-width:760px) and (max-aspect-ratio:13/10),(max-width:560px){
+ main{width:min(100vw,calc((100dvh - 64px)*1.92));margin-bottom:36px}
+ #poster{clip-path:inset(0 0 9.5% 0)}
+ .mobile{display:inline}
+ #bar{inset:90.5% 0 auto;display:grid;grid-template-columns:1fr minmax(135px,1.5fr) 1fr;gap:4px;
+   grid-template-rows:46px;align-items:center;padding:7px 6px;background:#103d35;border-top:1px solid #427768}
+ #bar button,#choices button{position:relative;inset:auto!important;width:100%!important;height:100%!important;
+   font-size:15px;line-height:1.25;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
+ #bar button{grid-row:1}
+ #bar [data-nav="next"]{grid-column:3}
+ #bar [data-nav="prev"]{grid-column:1}
+ #bar [data-nav="contents"],#count{grid-row:1;grid-column:2}
+ #bar [data-nav="contents"]{background:#d9efe6;color:#114e40;border-radius:9px}
+ #count{font-size:14px;text-align:center;color:#abdaca;direction:ltr}
+ #bar [data-nav="next"]::after,#bar [data-nav="prev"]::before{content:"";width:7px;height:7px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+ #bar [data-nav="prev"]::before{transform:rotate(225deg)}
+ #canvas[data-page="4"]{width:100%;max-width:630px;height:min(100dvh,850px);margin:0;aspect-ratio:auto;background:#103d35}
+ #canvas[data-page="4"] #poster{visibility:hidden}
+ #canvas[data-page="4"] #bar{inset:auto 0 0}
+ #canvas[data-page="4"] #choices{inset:0 0 61px;overflow-y:auto;pointer-events:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(8,minmax(48px,1fr)) repeat(2,minmax(48px,.9fr));
+  padding:8px clamp(14px,4vw,28px) 12px;column-gap:9px}
+ #choices h1{margin:14px 0 16px;font-size:25px}
+ #choices button{grid-column:1/-1;border-top:1px solid #407167;justify-content:flex-start;gap:13px;text-align:right;font-size:16px}
+ #choices button::after{content:"";width:7px;height:7px;border-left:2px solid #abdaca;border-bottom:2px solid #abdaca;transform:rotate(45deg);margin-inline-start:auto;margin-inline-end:5px}
+ #choices button[data-extra]{grid-column:auto;background:#1b5147;gap:8px;border:0;padding:0 8px;border-radius:8px;font-size:15px;height:calc(100% - 5px)!important}
+ #choices button[data-extra]::after{display:none}
+ #choices .number{color:#edcf94;font-size:15px;line-height:1.3;direction:ltr;font-variant-numeric:tabular-nums}
+}
+@media(max-width:360px){
+ #bar button,#choices button[data-extra]{font-size:13px}
+ #bar{grid-template-columns:1fr 118px 1fr}
+ #choices button{font-size:15px;gap:8px}
+}
 </style>
 </head>
 <body>
 <main id="canvas" aria-roledescription="מצגת" aria-label="מערכת 811" tabindex="-1">
-<img id="poster" src="slides/01.png" alt="" decoding="sync">
+<img id="poster" src="slides/01.png?v=be3c5b0dc2" alt="" decoding="sync">
 <div class="sr" id="words" aria-live="polite"></div>
-<div id="buttons"></div>
+<div id="buttons">
+ <nav id="choices" aria-label="תוכן העניינים" hidden></nav>
+ <nav id="bar" aria-label="מעבר בין שקופיות"></nav>
+</div>
 <video id="film" hidden controls muted playsinline preload="metadata" aria-label="מהבקשה למסירה. סרטון ללא קול. לחצו להשהיה או להמשך."></video>
 </main>
 <button type="button" id="full" title="מסך מלא (F)" aria-label="מסך מלא"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
 <script>
 "use strict";
-const slides=[{"title":"מערכת 811  ·  ניהול ותיאום סיוע בשעת חירום","body":"מערכת 811 ניהול ותיאום סיוע בשעת חירום","picture":"slides/01.png"},{"title":"האתגר  ·  תיאום סיוע בשעת חירום","body":"האתגר בשעת חירום איך יודעים מי עדיין מחכה לסיוע? פניות מכמה מקורות שני חמ״לים מבקשים מזרנים עבור אותו מרכז קליטה. בינתיים משלוח מים לטבריה מתעכב. ריכוז הטיפול במטה מערכת 811 מרכזת בקשות והצעות עזרה. המטה רואה מי מחכה למענה, מי קיבל אחריות ועל אילו מסירות טרם התקבל דיווח. בסרטון נעקוב אחרי בקשה ל־40 שמיכות למשפחות שפונו מהצפון.","picture":"slides/02.png"},{"title":"סרטון  ·  מהבקשה למסירה  ·  02:56","body":"מהבקשה למסירה. תמר, מנהלת חמ״ל לב הארץ, מגישה בקשה בשם נועה המתנדבת ל־40 שמיכות למשפחות שפונו מהצפון. צבי מאשר לפרסם את הבקשה. תמר מוצאת מלאי בעמותת אור בדרום. יעל מציעה לאסוף ולמסור את השמיכות והמטה מאשר. אחרי שני הדיווחים צבי בודק כל משימה, מאשר את הסגירה ורואה את היסטוריית הטיפול.","picture":"slides/03.png"},{"title":"תוכן עניינים  ·  יכולות נוספות במערכת","body":"מה עוד אפשר לעשות במערכת 811? בחרו נושא למעבר לשקופית המתאימה.","picture":"slides/04.png"},{"title":"תמונת מצב  ·  סינון ותיעדוף","body":"מרכז הבקשות מה דורש טיפול עכשיו? אפשר לסנן לפי אזור ודחיפות ולבחור תור לטיפול. באיחור מועד היעד עבר. המטה בודק מה מעכב את המענה, גם אם כבר יש גוף מטפל. ללא שיוך הבקשה פורסמה ועדיין אין גוף שקיבל אחריות לביצוע. לאישור התקבלה פנייה שמחכה להחלטת המטה, למשל הצעה של גוף לבצע משימה.","picture":"slides/05.png"},{"title":"הצעות עזרה  ·  פרסום ועדכון כמויות","body":"ניהול הצעות עזרה איך שומרים על מלאי מעודכן? חמ״ל לב הארץ הציע 20 ארגזי ציוד. אחרי מסירת מחציתם נשארו 10 ארגזים לאיסוף. פרסום ההצעה תמר מפרטת מה זמין, איפה ומתי. המטה בודק ומאשר את הפרסום. עדכון הכמות תמר לוחצת על ״עדכון זמינות״ ומסמנת כמה ארגזים נשארו. הכמות הזמינה כעת רואים שנותרו 10 ארגזים. אם המלאי אזל, אפשר להשהות את ההצעה.","picture":"slides/06.png"},{"title":"בדיקת כפילויות  ·  השוואת בקשות","body":"השוואת בקשות צריך לשלוח 40 מזרנים או 80? אותו יעד ואותה כמות שתי הבקשות הן לאותו מרכז קליטה באופקים. מועדי היעד בהפרש של עשר דקות בלבד. שני מגישים, אותה מבקשת רועי כהן ויעל ברק פנו בשם נועה לוי. המטה מברר איתה אם מדובר באותה בקשה או שיש צורך בעוד 40 מזרנים למשפחות נוספות. עד לסיום הבירור שתי הבקשות נשארות נפרדות.","picture":"slides/07.png"},{"title":"שיתוף פעולה  ·  חלוקת משימות בין גופים","body":"חלוקת אחריות מי יאסוף 120 ארוחות ומי יחלק אותן? חמ״ל חוף צפון מציע לחלק את העבודה עם מתנדבים מקומיים בשני מוקדי קליטה בנהריה. 01 איסוף מהמטבח חמ״ל חוף צפון מוביל את הפרויקט ואוסף את הארוחות מהמטבח. 02 חלוקה בשני מוקדי הקליטה מתנדבי נהריה מקבלים את הארוחות ומחלקים אותן בשני המוקדים. המטה מאשר את חלוקת האחריות לפני תחילת הביצוע.","picture":"slides/08.png"},{"title":"תקשורת  ·  הודעות, קבצים והתראות","body":"מרכז ההודעות איך מתאמים הגעה בלי לפספס עדכון דחוף? בזמן חלוקת הארוחות מאיה צריכה להסביר לנהג איפה יפגוש את איש הקשר. הודעה אישית מאיה שולחת לצבי הודעה אישית ושואלת איפה יחכו לנהג. תשובה עם קובץ צבי שולח הנחיות ומצרף מפה של הכניסה למרכז הקליטה. התראות מערכת אפשר לבחור לקבל רק התראות דחופות, כולל חריגות זמן.","picture":"slides/09.png"},{"title":"ניהול צוות  ·  סמכויות וגיבוי במשמרת","body":"צוות והרשאות מי יכול לאשר כשצבי לא זמין? דניאל בודק וממליץ עוזר המטה מוודא שחמ״ל לב הארץ יכול לספק 60 שמיכות לעכו עד 16:30. הוא מעביר המלצה לשיוך לתור האישורים. נועה הדר מוסמכת לאשר מנהלת המשמרת משמשת גיבוי לצבי ויכולה לבדוק את ההמלצה ולאשר את השיוך. המשימה עוברת לביצוע רק אחרי שצבי או נועה מאשרים את השיוך.","picture":"slides/10.png"},{"title":"חריגות  ·  עיכוב, ביטול או החזרה לתיקון","body":"טיפול בחריגות מה עושים כשהביצוע משתבש? הצוות יכול לברר מה קרה, להעביר את המשימה לגוף אחר או לבקש את הפרטים החסרים. מועד היעד עבר משלוח המים לטבריה מתעכב. המטה פונה לחמ״ל הגליל כדי לברר מה מצב המשלוח. הגוף נאלץ לבטל הגוף מציין את סיבת הביטול. רק המשימות שנותרו לביצוע חוזרות למרכז לשיוך מחדש. חסר אישור קבלה המטה מחזיר את הסיכום לתיקון. יעל מצרפת אישור ומגישה שוב. אישורי המשימות נשמרים.","picture":"slides/11.png"},{"title":"בקרה  ·  היסטוריית הטיפול בבקשה 1046","body":"היסטוריית הטיפול איך בודקים מי אישר את המסירה ומתי? בהיסטוריה של בקשה 1046 מהסרטון אפשר להבחין בין דיווח העמותה, אישור המסירה וסגירת הפרויקט. 14:07 דיווח על מסירה יעל מדווחת שהשמיכות נמסרו לנועה במרכז הקליטה. 14:09 אישור המסירה צבי בודק את הדיווח ומאשר את משימת המסירה. 14:11 סגירת הפרויקט לאחר בקשת הסגירה של יעל, צבי מאשר את הסיכום. הפרויקט מסומן כ״הושלם״.","picture":"slides/12.png"},{"title":"סיום  ·  תמונת מצב למטה הארצי","body":"מערכת 811 תמונת מצב משותפת לצוות המטה אפשר לראות מי עדיין מחכה לסיוע, מי אחראי לכל משימה ואילו מסירות כבר אושרו.","picture":"slides/13.png"}],media={"id": 67629, "x": 128, "y": 16, "w": 1664, "h": 936},hotspots={"4": [[995.0, 298.0, 1812.0, 449.0, 5], [995.0, 456.0, 1812.0, 607.0, 6], [995.0, 614.0, 1812.0, 765.0, 7], [995.0, 772.0, 1812.0, 923.0, 8], [108.0, 298.0, 925.0, 449.0, 9], [108.0, 456.0, 925.0, 607.0, 10], [108.0, 614.0, 925.0, 765.0, 11], [108.0, 772.0, 925.0, 923.0, 12], [108.0, 994.0, 254.0, 1063.0, 5], [1649.0, 994.0, 1812.0, 1063.0, 3]], "1": [[108.0, 994.0, 254.0, 1063.0, 2], [292.0, 994.0, 450.0, 1063.0, 4]], "2": [[108.0, 994.0, 254.0, 1063.0, 3], [1649.0, 994.0, 1812.0, 1063.0, 1], [292.0, 994.0, 450.0, 1063.0, 4]], "3": [[108.0, 994.0, 254.0, 1063.0, 4], [1649.0, 994.0, 1812.0, 1063.0, 2], [292.0, 994.0, 450.0, 1063.0, 4]], "5": [[108.0, 994.0, 254.0, 1063.0, 6], [1649.0, 994.0, 1812.0, 1063.0, 4], [292.0, 994.0, 450.0, 1063.0, 4]], "6": [[108.0, 994.0, 254.0, 1063.0, 7], [1649.0, 994.0, 1812.0, 1063.0, 5], [292.0, 994.0, 450.0, 1063.0, 4]], "7": [[108.0, 994.0, 254.0, 1063.0, 8], [1649.0, 994.0, 1812.0, 1063.0, 6], [292.0, 994.0, 450.0, 1063.0, 4]], "8": [[108.0, 994.0, 254.0, 1063.0, 9], [1649.0, 994.0, 1812.0, 1063.0, 7], [292.0, 994.0, 450.0, 1063.0, 4]], "9": [[108.0, 994.0, 254.0, 1063.0, 10], [1649.0, 994.0, 1812.0, 1063.0, 8], [292.0, 994.0, 450.0, 1063.0, 4]], "10": [[108.0, 994.0, 254.0, 1063.0, 11], [1649.0, 994.0, 1812.0, 1063.0, 9], [292.0, 994.0, 450.0, 1063.0, 4]], "11": [[108.0, 994.0, 254.0, 1063.0, 12], [1649.0, 994.0, 1812.0, 1063.0, 10], [292.0, 994.0, 450.0, 1063.0, 4]], "12": [[108.0, 994.0, 254.0, 1063.0, 13], [1649.0, 994.0, 1812.0, 1063.0, 11], [292.0, 994.0, 450.0, 1063.0, 4]], "13": [[108.0, 994.0, 254.0, 1063.0, 1], [1649.0, 994.0, 1812.0, 1063.0, 12], [292.0, 994.0, 450.0, 1063.0, 4]]};
-const box=document.getElementById('canvas'),poster=document.getElementById('poster'),film=document.getElementById('film'),buttons=document.getElementById('buttons'),full=document.getElementById('full');
+const slides=[{"title":"מערכת 811  ·  ניהול ותיאום סיוע בשעת חירום","body":"מערכת 811 ניהול ותיאום סיוע בשעת חירום","picture":"slides/01.png?v=be3c5b0dc2"},{"title":"סרטון  ·  מהבקשה למסירה  ·  02:56","body":"מהבקשה למסירה. תמר, מנהלת חמ״ל לב הארץ, מגישה בקשה בשם נועה המתנדבת ל־40 שמיכות למשפחות שפונו מהצפון. צבי מאשר לפרסם את הבקשה. תמר מוצאת מלאי בעמותת אור בדרום. יעל מציעה לאסוף ולמסור את השמיכות והמטה מאשר. אחרי שני הדיווחים צבי בודק כל משימה, מאשר את הסגירה ורואה את היסטוריית הטיפול.","picture":"slides/02.png?v=3400474962"},{"title":"האתגר  ·  תיאום סיוע בשעת חירום","body":"האתגר בשעת חירום איך יודעים מי עדיין מחכה לסיוע? פניות מכמה מקורות שני חמ״לים מבקשים מזרנים עבור אותו מרכז קליטה. בינתיים משלוח מים לטבריה מתעכב. ריכוז הטיפול במטה מערכת 811 מרכזת בקשות והצעות עזרה. המטה רואה מי מחכה למענה, מי קיבל אחריות ועל אילו מסירות טרם התקבל דיווח. בסרטון ראינו איך טופלה בקשה ל־40 שמיכות. איך מחליטים באיזו בקשה לטפל קודם?","picture":"slides/03.png?v=4c03b79025"},{"title":"תוכן עניינים  ·  יכולות נוספות במערכת","body":"מה עוד אפשר לעשות במערכת 811? בחרו נושא. מכל שקופית אפשר לחזור לכאן דרך הכפתור לתוכן העניינים.","picture":"slides/04.png?v=3aed610cf0"},{"title":"תמונת מצב  ·  סינון ותיעדוף","body":"מרכז הבקשות מה דורש טיפול עכשיו? אפשר לסנן לפי אזור ודחיפות ולבחור תור לטיפול. באיחור מועד היעד עבר. המטה בודק מה מעכב את המענה, גם אם כבר יש גוף מטפל. ללא שיוך הבקשה פורסמה ועדיין אין גוף שקיבל אחריות לביצוע. לאישור התקבלה פנייה שמחכה להחלטת המטה, למשל הצעה של גוף לבצע משימה.","picture":"slides/05.png?v=9ff40c7751"},{"title":"הצעות עזרה  ·  פרסום ועדכון כמויות","body":"ניהול הצעות עזרה איך שומרים על מלאי מעודכן? חמ״ל לב הארץ הציע 20 ארגזי ציוד. אחרי מסירת מחציתם נשארו 10 ארגזים לאיסוף. פרסום ההצעה תמר מפרטת מה זמין, איפה ומתי. המטה בודק ומאשר את הפרסום. עדכון הכמות תמר לוחצת על ״עדכון זמינות״ ומסמנת כמה ארגזים נשארו. הכמות הזמינה כעת רואים שנותרו 10 ארגזים. אם המלאי אזל, אפשר להשהות את ההצעה.","picture":"slides/06.png?v=abd5a95b2e"},{"title":"בדיקת כפילויות  ·  השוואת בקשות","body":"השוואת בקשות צריך לשלוח 40 מזרנים או 80? אותו יעד ואותה כמות שתי הבקשות הן לאותו מרכז קליטה באופקים. מועדי היעד בהפרש של עשר דקות בלבד. שני מגישים, אותה מבקשת רועי כהן ויעל ברק פנו בשם נועה לוי. המטה מברר איתה אם מדובר באותה בקשה או שיש צורך בעוד 40 מזרנים למשפחות נוספות. עד לסיום הבירור שתי הבקשות נשארות נפרדות.","picture":"slides/07.png?v=89878147aa"},{"title":"שיתוף פעולה  ·  חלוקת משימות בין גופים","body":"חלוקת אחריות מי יאסוף 120 ארוחות ומי יחלק אותן? חמ״ל חוף צפון מציע לחלק את העבודה עם מתנדבים מקומיים בשני מוקדי קליטה בנהריה. 01 איסוף מהמטבח חמ״ל חוף צפון מוביל את הפרויקט ואוסף את הארוחות מהמטבח. 02 חלוקה בשני מוקדי הקליטה מתנדבי נהריה מקבלים את הארוחות ומחלקים אותן בשני המוקדים. המטה מאשר את חלוקת האחריות לפני תחילת הביצוע.","picture":"slides/08.png?v=9913640e80"},{"title":"תקשורת  ·  הודעות, קבצים והתראות","body":"מרכז ההודעות איך מתאמים הגעה בלי לפספס עדכון דחוף? בזמן חלוקת הארוחות מאיה צריכה להסביר לנהג איפה יפגוש את איש הקשר. הודעה אישית מאיה שולחת לצבי הודעה אישית ושואלת איפה יחכו לנהג. תשובה עם קובץ צבי שולח הנחיות ומצרף מפה של הכניסה למרכז הקליטה. התראות מערכת אפשר לבחור לקבל רק התראות דחופות, כולל חריגות זמן.","picture":"slides/09.png?v=27355f1ce4"},{"title":"ניהול צוות  ·  סמכויות וגיבוי במשמרת","body":"צוות והרשאות מי יכול לאשר כשצבי לא זמין? דניאל בודק וממליץ עוזר המטה מוודא שחמ״ל לב הארץ יכול לספק 60 שמיכות לעכו עד 16:30. הוא מעביר המלצה לשיוך לתור האישורים. נועה הדר מוסמכת לאשר מנהלת המשמרת משמשת גיבוי לצבי ויכולה לבדוק את ההמלצה ולאשר את השיוך. המשימה עוברת לביצוע רק אחרי שצבי או נועה מאשרים את השיוך.","picture":"slides/10.png?v=de096f8c67"},{"title":"חריגות  ·  עיכוב, ביטול או החזרה לתיקון","body":"טיפול בחריגות מה עושים כשהביצוע משתבש? הצוות יכול לברר מה קרה, להעביר את המשימה לגוף אחר או לבקש את הפרטים החסרים. מועד היעד עבר משלוח המים לטבריה מתעכב. המטה פונה לחמ״ל הגליל כדי לברר מה מצב המשלוח. הגוף נאלץ לבטל הגוף מציין את סיבת הביטול. רק המשימות שנותרו לביצוע חוזרות למרכז לשיוך מחדש. חסר אישור קבלה המטה מחזיר את הסיכום לתיקון. יעל מצרפת אישור ומגישה שוב. אישורי המשימות נשמרים.","picture":"slides/11.png?v=aecd695aec"},{"title":"בקרה  ·  היסטוריית הטיפול בבקשה 1046","body":"היסטוריית הטיפול איך בודקים מי אישר את המסירה ומתי? בהיסטוריה של בקשה 1046 מהסרטון אפשר להבחין בין דיווח העמותה, אישור המסירה וסגירת הפרויקט. 14:07 דיווח על מסירה יעל מדווחת שהשמיכות נמסרו לנועה במרכז הקליטה. 14:09 אישור המסירה צבי בודק את הדיווח ומאשר את משימת המסירה. 14:11 סגירת הפרויקט לאחר בקשת הסגירה של יעל, צבי מאשר את הסיכום. הפרויקט מסומן כ״הושלם״.","picture":"slides/12.png?v=e816de73b9"},{"title":"סיום  ·  תמונת מצב למטה הארצי","body":"מערכת 811 תמונת מצב משותפת לצוות המטה אפשר לראות מי עדיין מחכה לסיוע, מי אחראי לכל משימה ואילו מסירות כבר אושרו.","picture":"slides/13.png?v=60783a5845"}],media={"id": 67629, "x": 128, "y": 16, "w": 1664, "h": 936},hotspots={"1": [[108.0, 994.0, 254.0, 1063.0, 2], [306.0, 993.0, 596.0, 1065.0, 4]], "2": [[108.0, 994.0, 254.0, 1063.0, 3], [1649.0, 994.0, 1812.0, 1063.0, 1], [306.0, 993.0, 596.0, 1065.0, 4]], "3": [[108.0, 994.0, 254.0, 1063.0, 4], [1649.0, 994.0, 1812.0, 1063.0, 2], [306.0, 993.0, 596.0, 1065.0, 4]], "4": [[995.0, 272.0, 1812.0, 407.0, 5], [995.0, 407.0, 1812.0, 542.0, 6], [995.0, 542.0, 1812.0, 677.0, 7], [995.0, 677.0, 1812.0, 812.0, 8], [108.0, 272.0, 925.0, 407.0, 9], [108.0, 407.0, 925.0, 542.0, 10], [108.0, 542.0, 925.0, 677.0, 11], [108.0, 677.0, 925.0, 812.0, 12], [1386.0, 850.0, 1812.0, 942.0, 1], [960.0, 850.0, 1386.0, 942.0, 2], [534.0, 850.0, 960.0, 942.0, 3], [108.0, 850.0, 534.0, 942.0, 13], [108.0, 994.0, 254.0, 1063.0, 5], [1649.0, 994.0, 1812.0, 1063.0, 3]], "5": [[108.0, 994.0, 254.0, 1063.0, 6], [1649.0, 994.0, 1812.0, 1063.0, 4], [306.0, 993.0, 596.0, 1065.0, 4]], "6": [[108.0, 994.0, 254.0, 1063.0, 7], [1649.0, 994.0, 1812.0, 1063.0, 5], [306.0, 993.0, 596.0, 1065.0, 4]], "7": [[108.0, 994.0, 254.0, 1063.0, 8], [1649.0, 994.0, 1812.0, 1063.0, 6], [306.0, 993.0, 596.0, 1065.0, 4]], "8": [[108.0, 994.0, 254.0, 1063.0, 9], [1649.0, 994.0, 1812.0, 1063.0, 7], [306.0, 993.0, 596.0, 1065.0, 4]], "9": [[108.0, 994.0, 254.0, 1063.0, 10], [1649.0, 994.0, 1812.0, 1063.0, 8], [306.0, 993.0, 596.0, 1065.0, 4]], "10": [[108.0, 994.0, 254.0, 1063.0, 11], [1649.0, 994.0, 1812.0, 1063.0, 9], [306.0, 993.0, 596.0, 1065.0, 4]], "11": [[108.0, 994.0, 254.0, 1063.0, 12], [1649.0, 994.0, 1812.0, 1063.0, 10], [306.0, 993.0, 596.0, 1065.0, 4]], "12": [[108.0, 994.0, 254.0, 1063.0, 13], [1649.0, 994.0, 1812.0, 1063.0, 11], [306.0, 993.0, 596.0, 1065.0, 4]], "13": [[108.0, 994.0, 254.0, 1063.0, 1], [1649.0, 994.0, 1812.0, 1063.0, 12], [306.0, 993.0, 596.0, 1065.0, 4]]};
+const box=document.getElementById('canvas'),poster=document.getElementById('poster'),film=document.getElementById('film'),bar=document.getElementById('bar'),choices=document.getElementById('choices'),full=document.getElementById('full');
+const filmPage=2,contentsPage=4;
+const topics={"5": "לזהות בקשות שדורשות טיפול", "6": "לפרסם ציוד ולעדכן מלאי", "7": "לבדוק אם בקשה הוגשה פעמיים", "8": "לחלק עבודה בין גופים", "9": "לשלוח הודעות ולבחור התראות", "10": "לנהל צוות והרשאות", "11": "לטפל בעיכובים ובביטולים", "12": "לבדוק מי אישר כל פעולה", "1": "פתיחה", "2": "סרטון ההדגמה", "3": "האתגר במטה", "13": "סיכום"};
 let current=1,firstTouch=null;
+function requestedPage(){
+ const n=Number(location.hash.slice(1));
+ return Number.isInteger(n)&&n>=1&&n<=slides.length?n:1;
+}
+function appendText(el,txt,css=''){
+ const span=document.createElement('span');span.className='mobile '+css;
+ span.textContent=txt;span.setAttribute('aria-hidden','true');el.appendChild(span);
+}
 const xy=(el,x,y,w,h)=>Object.assign(el.style,{left:(x/19.2)+'%',top:(y/10.8)+'%',width:(w/19.2)+'%',height:(h/10.8)+'%'});
 xy(film,media.x,media.y,media.w,media.h);
 function ensureVideo(){
@@ -58,11 +109,14 @@ function playback(){
  if(film.paused||film.ended){if(film.ended)film.currentTime=0;film.play().catch(()=>{film.controls=true})}
  else film.pause();
 }
-function show(i){
+function show(i,record=true){
  if(i>slides.length)i=1;
  if(i<1)i=slides.length;
- const s=slides[i-1];current=i;
- film.pause();film.hidden=i!==3;
+ if(record&&requestedPage()!==i){
+  try{history.pushState(null,'','#'+i)}catch(e){ /* Some file viewers restrict the history API. */ }
+ }
+ const s=slides[i-1];current=i;firstTouch=null;
+ film.pause();film.hidden=i!==filmPage;
  box.dataset.page=String(i);
  poster.src=s.picture;
  if(i<slides.length){
@@ -70,21 +124,41 @@ function show(i){
    next.fetchPriority='low';
    next.src=slides[i].picture;
  }
- if(i===2)ensureVideo();
+ if(i===1)ensureVideo();
  document.title='811 · '+s.title;
  document.getElementById('words').textContent='שקופית '+i+' מתוך '+slides.length+'. '+s.body;
- buttons.replaceChildren();
- for(const [l,t,r,b,to] of hotspots[i]){
-  let el=document.createElement('button');el.type='button';el.dataset.to=to;
-  const nav=t>970;
-  if(nav)el.dataset.nav='1';
-  const label=nav?(l>1420?'הקודם':l<265?(i===slides.length?'לפתיחה':'הבא'):'תוכן עניינים'):slides[to-1].title;
-  el.setAttribute('aria-label',label);
-  xy(el,l,nav?983:t,r-l,nav?94:b-t);
-  el.addEventListener('click',e=>{e.stopPropagation();show(to)})
-  buttons.appendChild(el)
+ choices.replaceChildren();bar.replaceChildren();
+ choices.hidden=i!==contentsPage;
+ if(i===contentsPage){
+  const heading=document.createElement('h1');
+  heading.className='mobile';heading.textContent='תוכן העניינים';
+  choices.appendChild(heading);
+  const count=document.createElement('span');
+  count.className='mobile';count.id='count';count.textContent='04 / '+slides.length;
+  bar.appendChild(count);
  }
- if(i===3){ensureVideo();film.currentTime=0;film.play().catch(()=>{film.controls=true})}
+ for(const [l,t,r,b,to] of hotspots[i]){
+  const el=document.createElement('button');el.type='button';el.dataset.to=to;
+  const nav=t>970;
+  if(nav){
+   const role=l>1420?'prev':l<265?'next':'contents';
+   el.dataset.nav=role;
+   const label=role==='prev'?'הקודם':role==='next'?(i===slides.length?'לפתיחה':'הבא'):'לתוכן העניינים';
+   el.setAttribute('aria-label',label);
+   if(role==='contents')el.setAttribute('aria-keyshortcuts','T');
+   appendText(el,label);
+  }else{
+   if(to<5||to===slides.length)el.dataset.extra='true';
+   el.setAttribute('aria-label',topics[to]+', שקופית '+to);
+   appendText(el,String(to).padStart(2,'0'),'number');
+   appendText(el,topics[to]);
+  }
+  xy(el,l,nav?981:t,r-l,nav?98:b-t);
+  el.addEventListener('click',e=>{e.stopPropagation();show(to)});
+  (nav?bar:choices).appendChild(el);
+ }
+ choices.scrollTop=0;
+ if(i===filmPage){ensureVideo();film.currentTime=0;film.play().catch(()=>{film.controls=true})}
  box.focus({preventScroll:true})
 }
 async function toggleFull(){
@@ -101,8 +175,9 @@ document.addEventListener('keydown',e=>{
  switch(e.key){
   case 'ArrowLeft':case 'PageDown':show(current+1);break;
   case 'ArrowRight':case 'PageUp':show(current-1);break;
-  case ' ':case 'Enter':current===3?playback():show(current+1);break;
+  case ' ':case 'Enter':current===filmPage?playback():show(current+1);break;
   case 'Home':show(1);break;
+  case 't':case 'T':case 'ת':show(contentsPage);break;
   case 'End':show(slides.length);break;
   case 'f':case 'F':case 'כ':toggleFull();break;
   default:return
@@ -111,7 +186,8 @@ document.addEventListener('keydown',e=>{
 })
 box.addEventListener('touchstart',e=>{firstTouch=e.touches.length===1&&e.target===box?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true})
 box.addEventListener('touchend',e=>{if(!firstTouch)return;let dx=e.changedTouches[0].clientX-firstTouch[0],dy=e.changedTouches[0].clientY-firstTouch[1];firstTouch=null;if(Math.abs(dx)>48&&Math.abs(dx)>2*Math.abs(dy))show(current+(dx>0?1:-1))},{passive:true})
-show(1)
+window.addEventListener('hashchange',()=>show(requestedPage(),false));
+show(requestedPage(),false);
 </script>
 
 </body></html>
